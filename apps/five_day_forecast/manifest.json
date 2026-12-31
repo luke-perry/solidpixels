@@ -1,0 +1,6 @@
+{
+  "name": "5 Day Forecast",
+  "description": "Five days of National Weather Service forecasts: conditions, highs and lows, and the type and chance of precipitation. US locations only.",
+  "appId": "",
+  "version": "1.0.0"
+}

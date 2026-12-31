@@ -1,0 +1,13 @@
+{
+  "name": "solidpixels-apps",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "render": "node scripts/render.mjs",
+    "gallery": "node scripts/gallery.mjs",
+    "upload": "node scripts/upload.mjs",
+    "test": "node --test tests/starlark.test.mjs tests/scripts.test.mjs"
+  }
+}

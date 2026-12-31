@@ -1,0 +1,127 @@
+WEATHER_PALETTE = {
+    "O": "#ff9f2e",
+    "Y": "#ffe066",
+    "W": "#e6edf5",
+    "G": "#8794a6",
+    "B": "#4aa3ff",
+    "S": "#ffffff",
+    "I": "#7fe9f2",
+    "P": "#c9a2ff",
+}
+
+STORM_CLOUD = [
+    ".....WWWW.....",
+    "...WWWWWWWW...",
+    ".WWWWWWWWWWWW.",
+    "WWWWWWWWWWWWWW",
+    "WWWWWWWWWWWWWW",
+    ".GGGGGGGGGGGG.",
+]
+
+WEATHER_ICONS = {
+    "sun": [
+        ".....O.....",
+        ".O...O...O.",
+        "..O.....O..",
+        "....YYY....",
+        "...YYYYY...",
+        "OO.YYYYY.OO",
+        "...YYYYY...",
+        "....YYY....",
+        "..O.....O..",
+        ".O...O...O.",
+        ".....O.....",
+    ],
+    "partly": [
+        "......O......",
+        "..O...O...O..",
+        "...O.....O...",
+        ".....YYY.....",
+        "....YYYYY....",
+        ".OO.YYYWWW...",
+        "....YWWWWWW..",
+        "...WWWWWWWWW.",
+        "..WWWWWWWWWWW",
+        "..GGGGGGGGGGG",
+    ],
+    "cloud": ["", ""] + STORM_CLOUD,
+    "rain": STORM_CLOUD + [
+        "",
+        "...B...B...B..",
+        "..B...B...B...",
+        ".....B...B....",
+        "....B...B.....",
+    ],
+    "snow": STORM_CLOUD + [
+        "",
+        "..S....S....S.",
+        "....S.....S...",
+        "..S....S....S.",
+        "....S.....S...",
+    ],
+    "mix": STORM_CLOUD + [
+        "",
+        "...B...B..S...",
+        "..B...B.....S.",
+        "...B...B..S...",
+        "..B...B.....S.",
+    ],
+    "ice": STORM_CLOUD + [
+        "",
+        "..II..II..II..",
+        "",
+        "....II..II....",
+        "..II..II..II..",
+    ],
+    "storm": STORM_CLOUD + [
+        "......YYY.....",
+        ".....YYY......",
+        "....YYYYY.....",
+        "......YY......",
+        ".....YY.......",
+    ],
+    "fog": [
+        "",
+        "..GGGGGGGG..",
+        "",
+        "WWWWWWWWWWWW",
+        "",
+        "..GGGGGGGGGG",
+        "",
+        "WWWWWWWWWW..",
+        "",
+        "...GGGGGGGG.",
+    ],
+    "wind": [
+        "",
+        ".......WW....",
+        ".........W...",
+        "WWWWWWWWW....",
+        "",
+        "GGGGGGGGGGGG.",
+        "............G",
+        "..........GG.",
+        "WWWWWWW......",
+        ".......W.....",
+        ".....WW......",
+    ],
+}
+
+# Small symbols shown beside the chance of precipitation.
+PRECIP_GLYPHS = {
+    "rain": [".B.", ".B.", "BBB", "BBB", ".B."],
+    "snow": ["S.S", ".S.", "SSS", ".S.", "S.S"],
+    "mix": [".P.", ".P.", "PPP", "PPP", ".P."],
+    "ice": [".I.", "III", "III", "III", ".I."],
+    "storm": ["..Y", ".Y.", "YYY", ".Y.", "Y.."],
+    "none": [".G.", ".G.", "GGG", "GGG", ".G."],
+}
+
+PRECIP_COLORS = {
+    "rain": WEATHER_PALETTE["B"],
+    "snow": WEATHER_PALETTE["S"],
+    "mix": WEATHER_PALETTE["P"],
+    "ice": WEATHER_PALETTE["I"],
+    "storm": WEATHER_PALETTE["Y"],
+    "none": WEATHER_PALETTE["G"],
+}
