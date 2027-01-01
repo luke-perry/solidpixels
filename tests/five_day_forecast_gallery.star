@@ -1,4 +1,5 @@
-load("//apps/five_day_forecast/view.star", "render_message", "render_page")
+load("//apps/five_day_forecast/view.star", "MAX_AGE_SECONDS", "render_page")
+load("//lib/screen.star", "render_message")
 load("render.star", "render")
 
 # Sample screens for checking the design by eye: npm run gallery
@@ -21,5 +22,5 @@ MESSAGES = {
 def main(config):
     scene = config["scene"]
     if scene in MESSAGES:
-        return render_message(MESSAGES[scene])
+        return render_message(MESSAGES[scene], MAX_AGE_SECONDS)
     return render.Root(child = render_page(SCENES[scene]))

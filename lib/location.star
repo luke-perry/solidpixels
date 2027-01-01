@@ -1,5 +1,5 @@
 load("encoding/json.star", "json")
-load("//lib/units.star", "round_half_away")
+load("//lib/units.star", "format_fixed")
 
 DEFAULT_LOCATION = {"lat": "40.71", "lng": "-74.01"}
 
@@ -8,11 +8,10 @@ def has_coordinates(location):
 
 def reduce_precision(coordinate):
     """Format a coordinate with two decimals, about 1 km, to protect exact addresses."""
-    hundredths = round_half_away(float(coordinate) * 100)
-    sign = "-" if hundredths < 0 else ""
-    whole = abs(hundredths) // 100
-    decimals = abs(hundredths) % 100
-    return "%s%d.%s%d" % (sign, whole, "0" if decimals < 10 else "", decimals)
+    return format_fixed(float(coordinate), 2)
+
+def location_key(prefix, location):
+    return "%s:%s,%s" % (prefix, location["lat"], location["lng"])
 
 def parse_location(raw):
     """Return {lat, lng} from a config value, which is a dict or a JSON string."""

@@ -1,6 +1,7 @@
 load("cache.star", "cache")
 load("encoding/json.star", "json")
 load("http.star", "http")
+load("//lib/location.star", "location_key")
 
 NWS_URL = "https://api.weather.gov"
 NWS_HEADERS = {"User-Agent": "solidpixels-five-day-forecast", "Accept": "application/geo+json"}
@@ -11,9 +12,6 @@ HTTP_TTL_SECONDS = 60
 FORECAST_URL_TTL_SECONDS = 24 * 60 * 60
 FRESH_SECONDS = 30 * 60
 LAST_GOOD_TTL_SECONDS = 12 * 60 * 60
-
-def location_key(prefix, location):
-    return "%s:%s,%s" % (prefix, location["lat"], location["lng"])
 
 def nws_result(status, periods = []):
     return struct(status = status, periods = periods)

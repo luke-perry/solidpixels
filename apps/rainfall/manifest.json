@@ -1,0 +1,6 @@
+{
+  "name": "Rainfall Tracker",
+  "description": "Rain and melted snow this month and this year, compared with the 1991-2020 normal. Lower 48 US states and Hawaii only. Data: PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed daily.",
+  "appId": "",
+  "version": "1.0.0"
+}

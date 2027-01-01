@@ -8,7 +8,7 @@ preview, and upload them. See [README.md](README.md) for setup, layout, and rele
 ```sh
 npm test                                        # all tests; needs the `tetra` CLI, no network
 npm run render -- <app> [key=value ...]         # preview with live data: dist/<app>/app.webp
-npm run gallery                                 # sample screens: dist/gallery/*.webp
+npm run gallery                                 # sample screens: dist/gallery/<app>/*.webp
 npm run build -- <app>                          # bundled script: dist/<app>/app.star
 npm run upload -- <app> --dry-run               # check an upload without sending it
 ```
@@ -40,7 +40,7 @@ SolidPixels accepts one file per app, so `scripts/bundle.mjs` inlines every `//`
 - Keep functions small and single-purpose. Name conditions after what they mean (`is_fresh`).
 - Pass the current time in as `now_unix`. Only `main` calls `time.now()`, so logic stays testable.
 - Draw text with `lib/pixel_font.star`, not Tetra's built-in fonts. It covers uppercase letters,
-  digits, `%`, `-`, and space; anything else draws as a solid block.
+  digits, `%`, `-`, `.`, and space; anything else draws as a solid block.
 - Icons are rows of text where each symbol is a palette key and `.` is transparent.
 - Scripts are ES modules with no semicolons and double quotes.
 
@@ -58,5 +58,5 @@ SolidPixels accepts one file per app, so `scripts/bundle.mjs` inlines every `//`
   `test_*(config)` and use `assert_equal(actual, expected)` from `//tests/assert.star`.
 - `tests/*.test.mjs` cover the scripts. Add new files to the `test` script in `package.json`.
 - Structure tests as arrange, act, assert, separated by blank lines.
-- Never call the real weather service. `tests/starlark.test.mjs` runs a local stand-in, passed to
+- Never call the real weather services. `tests/starlark.test.mjs` runs a local stand-in, passed to
   tests as `config["base"]`, with a sample forecast in `config["charlotte"]`.

@@ -5,6 +5,7 @@ Apps for the SolidPixels Tetra, a 64×32 LED display. Written in Starlark.
 | App | Folder | Data |
 | --- | --- | --- |
 | 5 Day Forecast | `apps/five_day_forecast` | [National Weather Service](https://www.weather.gov/documentation/services-web-api), US only, no key |
+| Rainfall Tracker | `apps/rainfall` | [PRISM](https://prism.oregonstate.edu) through [ACIS](https://www.rcc-acis.org), lower 48 states and Hawaii, no key |
 
 ## Setup
 
@@ -19,7 +20,7 @@ brew install solidpixels-inc/solidpixels/tetra
 ```sh
 npm test                               # all tests
 npm run render -- five_day_forecast    # preview: dist/five_day_forecast/app.webp
-npm run gallery                        # sample screens: dist/gallery/
+npm run gallery                        # sample screens: dist/gallery/<app>/
 npm run build -- five_day_forecast     # single script: dist/five_day_forecast/app.star
 npm run upload -- five_day_forecast --dry-run
 ```
@@ -28,6 +29,7 @@ Pass settings to a preview as `key=value`:
 
 ```sh
 npm run render -- five_day_forecast unit=celsius 'location={"lat":"35.23","lng":"-80.84"}'
+npm run render -- rainfall unit=millimeters
 ```
 
 ## Layout
@@ -59,3 +61,6 @@ uses, and load aliases are not supported. The build reports both.
 - Tetra caches failed HTTP responses for the full `ttl_seconds`. Keep that short and use `cache.star` to keep good results longer.
 - Tetra fails when separate scripts share a folder, so each build gets its own.
 - A day's low is for the night that follows it, as on weather.gov. Its chance of precipitation is the higher of day and night.
+- Rainfall is total precipitation, so it includes melted snow. It runs about a day behind, so on January 1 the app still shows December and the full previous year.
+- Percent of normal compares the year so far with the 1991-2020 average for the same dates.
+- Rainfall data is from the PRISM Group, Oregon State University. Keep that credit in the app's listing.

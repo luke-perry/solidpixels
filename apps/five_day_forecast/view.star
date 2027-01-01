@@ -1,9 +1,9 @@
 load("render.star", "render")
 load("//lib/pixel_art.star", "art_width", "draw_art", "place")
 load("//lib/pixel_font.star", "draw_text", "text_width")
+load("//lib/screen.star", "SCREEN_HEIGHT", "SCREEN_WIDTH", "center_in")
 load("//lib/weather_icons.star", "PRECIP_COLORS", "PRECIP_GLYPHS", "WEATHER_ICONS", "WEATHER_PALETTE")
 
-SCREEN_WIDTH = 64
 COLUMN_WIDTH = 20
 COLUMN_STEP = COLUMN_WIDTH + 1
 DAYS_ON_FIRST_PAGE = 3
@@ -22,9 +22,6 @@ DRY_COLOR = "#6b7583"
 SEPARATOR_COLOR = "#4a4f57"
 
 MAX_TEMPERATURE_GAP = 3
-
-def center_in(width, content_width):
-    return (width - content_width) // 2
 
 def draw_icon(x, icon):
     rows = WEATHER_ICONS[icon]
@@ -66,13 +63,13 @@ def draw_day(x, day):
 def draw_separator(x):
     return [
         place(x, y, render.Box(width = 1, height = 1, color = SEPARATOR_COLOR))
-        for y in range(0, 32, 2)
+        for y in range(0, SCREEN_HEIGHT, 2)
     ]
 
 def render_page(days):
     """Render up to three equal columns, centered on the display."""
     left = center_in(SCREEN_WIDTH, len(days) * COLUMN_STEP - 1)
-    children = [render.Box(width = SCREEN_WIDTH, height = 32)]
+    children = [render.Box(width = SCREEN_WIDTH, height = SCREEN_HEIGHT)]
     for i, day in enumerate(days):
         x = left + i * COLUMN_STEP
         children += draw_day(x, day)
@@ -88,11 +85,3 @@ def render_forecast(days):
         show_full_animation = True,
         child = render.Animation(children = [render_page(page) for page in pages]),
     )
-
-def render_message(lines):
-    icon = WEATHER_ICONS["cloud"]
-    children = [render.Box(width = SCREEN_WIDTH, height = 32)]
-    children += draw_art(center_in(SCREEN_WIDTH, art_width(icon)), 3, icon, WEATHER_PALETTE)
-    for i, line in enumerate(lines):
-        children += draw_text(center_in(SCREEN_WIDTH, text_width(line)), 17 + i * 7, line, TEXT_COLOR)
-    return render.Root(max_age = MAX_AGE_SECONDS, child = render.Stack(children = children))

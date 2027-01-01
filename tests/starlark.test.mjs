@@ -21,12 +21,51 @@ const nwsResponse = (url, base) => {
   return json({}, 500)
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000
+
+/** Half an inch each day, with the last day missing as it is not measured yet. */
+const dailyRain = ({ sdate, edate }) => {
+  const start = Date.parse(sdate)
+  const count = (Date.parse(edate) - start) / DAY_MS + 1
+  return Array.from({ length: count }, (_, i) => [
+    new Date(start + i * DAY_MS).toISOString().slice(0, 10),
+    i === count - 1 ? -999 : 0.5,
+  ])
+}
+
+/** 1 inch a month before 2006 and 3 after, so each month averages 2 over 1991-2020. */
+const monthlyRain = ({ sdate, edate }) => {
+  const firstYear = Number(sdate.slice(0, 4))
+  const count = (Number(edate.slice(0, 4)) - firstYear + 1) * 12
+  return Array.from({ length: count }, (_, i) => {
+    const year = firstYear + Math.floor(i / 12)
+    return [`${year}-${String((i % 12) + 1).padStart(2, "0")}`, year < 2006 ? 1 : 3]
+  })
+}
+
+/**
+ * A stand-in for ACIS: 51.50 is not covered, 50.00 fails, 50.01 fails for normals only,
+ * 50.02 is over water, and 50.03 is not JSON.
+ */
+const acisResponse = (url) => {
+  const query = JSON.parse(new URL(url, "http://localhost").searchParams.get("params"))
+  const lat = query.loc.split(",")[1]
+  const isMonthly = query.elems[0].interval === "mly"
+  if (lat === "51.50") return { status: 200, body: "" }
+  if (lat === "50.00" || (lat === "50.01" && isMonthly)) return json({}, 500)
+  if (lat === "50.02") return json({ data: [[query.sdate, -999], [query.edate, -999]] })
+  if (lat === "50.03") return { status: 200, body: "<html>" }
+  return json({ data: isMonthly ? monthlyRain(query) : dailyRain(query) })
+}
+
+const stubResponse = (url, base) => (url.startsWith("/GridData") ? acisResponse(url) : nwsResponse(url, base))
+
 let server
 let base
 
 before(async () => {
   server = http.createServer((request, response) => {
-    const { status, body } = nwsResponse(request.url, base)
+    const { status, body } = stubResponse(request.url, base)
     response.writeHead(status, { "Content-Type": "application/json" }).end(body)
   })
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))

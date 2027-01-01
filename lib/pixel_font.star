@@ -17,11 +17,16 @@ GLYPH_ROWS = ["...", "..#", ".#.", ".##", "#..", "#.#", "##.", "###"]
 
 # A narrow minus sign, so two negative temperatures fit side by side.
 MINUS_ROWS = ["..", "..", "##", "..", ".."]
+
+# A one-pixel decimal point.
+POINT_ROWS = [".", ".", ".", ".", "#"]
 UNKNOWN_ROWS = ["###"] * 5
 
 def glyph_rows(character):
     if character == "-":
         return MINUS_ROWS
+    if character == ".":
+        return POINT_ROWS
     glyph = PIXEL_GLYPHS.get(character)
     return [GLYPH_ROWS[int(row)] for row in glyph.elems()] if glyph else UNKNOWN_ROWS
 
