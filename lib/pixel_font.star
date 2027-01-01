@@ -10,7 +10,7 @@ PIXEL_GLYPHS = {
     "K": "55655", "L": "44447", "M": "57755", "N": "65555", "O": "75557",
     "P": "75744", "Q": "75573", "R": "75655", "S": "74717", "T": "72222",
     "U": "55557", "V": "55552", "W": "55775", "X": "55255", "Y": "55222",
-    "Z": "71247", "%": "51245", " ": "00000",
+    "Z": "71247", "%": "51245", "+": "02720", " ": "00000",
 }
 
 GLYPH_ROWS = ["...", "..#", ".#.", ".##", "#..", "#.#", "##.", "###"]
@@ -20,6 +20,9 @@ MINUS_ROWS = ["..", "..", "##", "..", ".."]
 
 # A one-pixel decimal point.
 POINT_ROWS = [".", ".", ".", ".", "#"]
+
+# A one-pixel colon, so two times fit side by side.
+COLON_ROWS = [".", "#", ".", "#", "."]
 UNKNOWN_ROWS = ["###"] * 5
 
 def glyph_rows(character):
@@ -27,6 +30,8 @@ def glyph_rows(character):
         return MINUS_ROWS
     if character == ".":
         return POINT_ROWS
+    if character == ":":
+        return COLON_ROWS
     glyph = PIXEL_GLYPHS.get(character)
     return [GLYPH_ROWS[int(row)] for row in glyph.elems()] if glyph else UNKNOWN_ROWS
 
@@ -40,3 +45,7 @@ def text_width(text):
 
 def draw_text(x, y, text, color):
     return draw_art(x, y, text_rows(text), {"#": color})
+
+def draw_text_right(right, y, text, color):
+    """Draw text that ends just before the right column."""
+    return draw_text(right - text_width(text), y, text, color)

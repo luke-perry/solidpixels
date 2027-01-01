@@ -10,6 +10,10 @@ const GALLERIES = {
     "full_year", "mid_year", "early_january", "wet", "wet_mm", "desert",
     "dry_no_normals", "no_normals", "outside", "unavailable",
   ],
+  sunrise_sunset: [
+    "morning", "midday", "evening", "night", "long_day", "short_day", "shrinking_day",
+    "no_change", "first_day_back", "24_hour", "always_up", "always_down",
+  ],
 }
 
 const renderGallery = async (app, scenes) => {

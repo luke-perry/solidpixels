@@ -1,4 +1,4 @@
-load("//lib/location.star", "parse_location", "reduce_precision")
+load("//lib/location.star", "parse_location", "parse_timezone", "reduce_precision")
 load("//tests/assert.star", "assert_equal")
 
 NEW_YORK = {"lat": "40.71", "lng": "-74.01"}
@@ -28,3 +28,15 @@ def test_reduces_precision(config):
     result = [reduce_precision(value) for value in coordinates]
 
     assert_equal(result, ["13.05", "0.00", "144.79", "-10.00", "7.00"])
+
+def test_reads_the_timezone(config):
+    raw = [
+        '{"lat": "51.51", "lng": "-0.13", "timezone": "Europe/London"}',
+        {"lat": "51.51", "lng": "-0.13"},
+        {"timezone": "Europe/London"},
+        None,
+    ]
+
+    result = [parse_timezone(value) for value in raw]
+
+    assert_equal(result, ["Europe/London"] + ["America/New_York"] * 3)

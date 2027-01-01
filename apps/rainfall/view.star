@@ -1,6 +1,6 @@
 load("render.star", "render")
 load("//lib/pixel_art.star", "place")
-load("//lib/pixel_font.star", "draw_text", "text_width")
+load("//lib/pixel_font.star", "draw_text", "draw_text_right")
 load("//lib/rainfall.star", "MILLIMETERS", "format_rain")
 load("//lib/screen.star", "SCREEN_HEIGHT", "SCREEN_WIDTH")
 
@@ -27,9 +27,6 @@ PAST_MONTH_COLOR = "#2468c8"
 NORMAL_COLOR = "#ff9f2e"
 
 MAX_PERCENT = 999
-
-def draw_text_right(right, y, text, color):
-    return draw_text(right - text_width(text), y, text, color)
 
 def draw_month_row(summary, unit):
     return (
